@@ -98,6 +98,12 @@
   .band p{color:#cdd8ea;font-size:13px;margin-top:4px}
   .band .cta{background:var(--orange);color:#fff;font-weight:700;padding:9px 18px;border-radius:4px;white-space:nowrap}
 
+
+  .subpage{padding:80px 24px;text-align:center}
+  .subpage h1{font-size:32px;letter-spacing:-.5px}
+  .subpage p{color:var(--sub);margin-top:12px;font-size:15px}
+  .subpage .back{display:inline-block;margin-top:24px;font-weight:600}
+
 </style>
 </head>
 <body>
@@ -109,20 +115,20 @@
   <div class="layout">
     <aside class="side">
       <h5>导航</h5>
-      <a class="on" href="#">首页</a>
-      <a href="#">A股分析</a>
-      <a href="#">市场资讯</a>
-      <a href="#">行情数据</a>
-      <a href="#">板块</a>
-      <a href="#">ETF</a>
-      <a href="#">财报</a>
+      <a class="on" href="#" data-view="home">首页</a>
+      <a href="#" data-view="analysis">A股分析</a>
+      <a href="#" data-view="news">市场资讯</a>
+      <a href="#" data-view="quotes">行情数据</a>
+      <a href="#" data-view="sector">板块</a>
+      <a href="#" data-view="etf">ETF</a>
+      <a href="#" data-view="report">财报</a>
       <h5>投资者工具</h5>
-      <a href="#">策略回测</a>
-      <a href="#">选股器</a>
-      <a href="#">自选股</a>
-      <a href="#">模拟组合</a>
+      <a href="#" data-view="backtest">策略回测</a>
+      <a href="#" data-view="screener">选股器</a>
+      <a href="#" data-view="watch">自选股</a>
+      <a href="#" data-view="sim">模拟组合</a>
     </aside>
-    <main class="main">
+    <main class="main"><div id="home">
       <section class="hero">
         <h1>看懂 A 股，做更聪明的投资</h1>
         <p>穿透公告、财报与行业数据，用清晰的分析框架和可溯源的资讯，看懂每一次市场波动背后的逻辑。</p>
@@ -266,7 +272,49 @@
         <div class="q"><span>创业板指</span><b>2,187.36</b><span class="d">−0.31%</span></div>
         <div class="q"><span>沪深300</span><b>3,948.20</b><span class="u">+0.64%</span></div>
       </div>
+    </div>
+      <section id="subpage" class="subpage" hidden>
+        <h1 id="subTitle"></h1>
+        <p id="subDesc"></p>
+        <a class="back" href="#" id="backHome">← 返回首页</a>
+      </section>
     </main>
   </div>
+
+<script>
+(function(){
+  var desc = {
+    analysis: '个股与行业的深度拆解：财报、估值、供需与竞争格局。',
+    news: '7×24 小时市场资讯与重要公告速览。',
+    quotes: '指数、板块、个股行情与资金流向数据。',
+    sector: '行业板块涨跌、资金与估值全景。',
+    etf: '指数 ETF 的规模、跟踪误差与资金流向。',
+    report: '上市公司财报拆解与关键指标对照。',
+    backtest: '用你的选股条件跑一遍历史数据，看收益与回撤。',
+    screener: '按估值、成长、资金等因子筛选 A 股。',
+    watch: '你关注的股票与实时涨跌。',
+    sim: '模拟组合与调仓记录。'
+  };
+  var links = document.querySelectorAll('.side a[data-view]');
+  var home = document.getElementById('home');
+  var sub = document.getElementById('subpage');
+  var t = document.getElementById('subTitle');
+  var d = document.getElementById('subDesc');
+  function show(view, label){
+    links.forEach(function(x){ x.classList.toggle('on', x.dataset.view === view); });
+    if (view === 'home'){ home.hidden = false; sub.hidden = true; window.scrollTo(0,0); return; }
+    home.hidden = true; sub.hidden = false;
+    t.textContent = label; d.textContent = desc[view] || '';
+    window.scrollTo(0,0);
+  }
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      show(a.dataset.view, a.textContent.trim());
+    });
+  });
+  document.getElementById('backHome').addEventListener('click', function(e){ e.preventDefault(); show('home', '首页'); });
+})();
+</script>
 </body>
 </html>
